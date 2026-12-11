@@ -1,60 +1,54 @@
-# VerdantWatch – Decentralized Environmental Monitoring on Cardano
-
-[![Catalyst Fund15 Proposal](https://img.shields.io/badge/Catalyst-Fund15_Proposal-green)](https://projectcatalyst.io/)
+# VerdantWatch: PFAS Monitoring with Cardano-Anchored Data
 
 **Relentless Vigilance of Earth's vital resources.**
 
-VerdantWatch deploys low-cost, field-ready sensors that stream tamper-proof air quality, soil health, water contaminants (including PFAS/PFOS), and biodiversity data directly to Cardano. Every reading is timestamped, immutable, and instantly queryable — creating a global, verifiable "verdant pulse" that communities, researchers, governments, and enterprises can trust and act upon.
+VerdantWatch is developing open, verifiable monitoring for PFAS and PFOS, the "forever chemicals" found in water. Our goal is to pair PFAS measurements with a tamper-evident record on the Cardano blockchain, so communities, researchers, utilities, and regulators can confirm that a result has not been changed since it was recorded.
 
-By combining rugged hardware, edge computing, and Cardano’s energy-efficient ledger + Hydra scaling, VerdantWatch eliminates single points of failure and data manipulation risks that plague traditional monitoring systems.
+This repository holds our early prototype work. It is a starting point, not a deployed system.
 
-Currently advancing a funded proposal in **Project Catalyst Fund 15**.
+## Current Status
 
-## 🌿 Catalyst Fund15 Proposal
-https://reviews.projectcatalyst.io/proposal/2087
+- Early-stage prototype. No field sensors are deployed yet.
+- `code/mock_sensor.py` generates simulated readings (PFAS in ppt, air quality index, soil moisture, and a biodiversity index) every 5 seconds.
+- `dashboard/index.html` is a static HTML mockup of a future dashboard.
+- `data/sample_eco_data.csv` contains two rows of sample data.
+- Cardano anchoring and on-chain verification are planned. They are not implemented in this repository yet.
 
-## 🚀 Current Status – November - December 2025
-- Review and selection of field sensor
-- Working plan for prototype: sensor → Cardano metadata transaction
-- Mock dashboard with live-updating data visualization
-- Full proposal, budget, milestones, and impact metrics in `/docs`
-- `/code` contains real runnable scripts
-- Open for community contributions & partnerships
+## Quick Start
 
-## Quick Start (for reviewers & contributors)
+Requires Python 3. No extra packages are needed.
+
 ```bash
-git clone https://github.com/verdantwatch/verdantwatch-monitoring.git
+git clone https://github.com/VerdantWatch/verdantwatch-monitoring.git
 cd verdantwatch-monitoring
-# Run the mock sensor that prints real-time data every 5 seconds
-python code/mock_sensor.py
+python3 code/mock_sensor.py
 ```
 
-## Tech Stack
+The mock sensor prints a new simulated reading every 5 seconds. Press Ctrl+C to stop.
 
-Blockchain: Cardano mainnet + custom transaction metadata
-Scaling: Hydra heads for instant, low-cost data streams
-Hardware (planned): ESP32 / Arduino + LoRa sensors (partnerships in progress)
-Backend: Python + Cardano serialization-lib
-Frontend: React dashboard (live mock in /dashboard)
-Data verification: On-chain timestamps + Merkle proofs
+To view the dashboard mockup, open `dashboard/index.html` in a web browser.
 
-## Folder Structure
+## Repository Contents
 
-/code      → sensor scripts, Cardano integration, mock data generator
-/dashboard → live React mock UI (deployed via GitHub Pages)
-/docs       → full Catalyst proposal PDF, detailed budget, milestones, risk analysis
-/data       → sample datasets & example queries
+```text
+code/       mock_sensor.py: simulated sensor readings (Python 3, standard library only)
+dashboard/  index.html: static dashboard mockup
+data/       sample_eco_data.csv: sample simulated readings
+CHANGELOG.md
+LICENSE     MIT License
+```
 
-## Impact for Cardano
-VerdantWatch leverages Cardano's efficiency to make environmental monitoring accessible and scalable, turning real-time eco-data into verifiable assets for global impact—aligning with Fund15's focus on transformative use cases
+## Planned Direction
+
+- Evaluate PFAS sensing options that can report results digitally
+- Record readings with timestamps and anchor a verifiable fingerprint of the data on Cardano
+- Replace the dashboard mockup with a view that shows readings alongside their verification status
+- Evaluate Layer 2 scaling (such as Cardano Hydra) if continuous field sensors later require high-frequency live streaming.
 
 ## Get Involved
-We’re actively seeking:
 
-Sensor hardware partners (PFAS, air quality, soil)
-Cardano developers for Hydra & smart-contract governance layer
-Environmental NGOs for pilot deployments
-Impact investors & Catalyst voters
+We welcome conversations with sensor developers, Cardano developers, water utilities, and environmental organizations interested in verifiable PFAS monitoring. Contact us at [contact@verdantwatch.org](mailto:contact@verdantwatch.org).
 
-## MIT License • VerdantWatch LLC • Pleasanton, California, USA
-## contact@verdantwatch.org • verdantwatch.org
+---
+
+MIT License • VerdantWatch LLC • [contact@verdantwatch.org](mailto:contact@verdantwatch.org) • [verdantwatch.org](https://verdantwatch.org)
