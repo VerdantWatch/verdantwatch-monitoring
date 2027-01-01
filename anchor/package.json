@@ -1,0 +1,16 @@
+{
+  "name": "verdantwatch-anchor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VerdantWatch Cardano preprod anchoring prototype (testnet only) using MeshJS and Koios",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "wallet": "node src/wallet.mjs",
+    "anchor:dry-run": "node src/anchor.mjs --manifest ../data/snapshots/2027-01-01/manifest.json",
+    "read:dry-run": "node src/read.mjs --tx-hex out/dry_run_tx.signed.hex --manifest ../data/snapshots/2027-01-01/manifest.json"
+  },
+  "dependencies": {
+    "@meshsdk/core": "2.0.1"
+  }
+}

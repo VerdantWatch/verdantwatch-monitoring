@@ -1,0 +1,35 @@
+{
+  "network": "preprod",
+  "provider": "https://preprod.koios.rest/api/v1",
+  "address": "addr_test1qz6rmeu92hukhr0j8vf6wd80uwaqwxwaxt5heg6mwmjm7zqwwes2vz8ppm67qtqnjs7c209y0aldhj07juvdl8tfgvdsugz2y2",
+  "wallet_utxo_count": 0,
+  "dry_run": true,
+  "dry_run_note": "Built against a synthetic placeholder input because the wallet is unfunded. Not submittable.",
+  "metadata_label": 202701,
+  "manifest": "data/snapshots/2027-01-01/manifest.json",
+  "merkle_root": "61d5faadff98ccd121e91adf0064ce4d162bffdfcc6680e5e0dd0b7651bbebd7",
+  "record_count": 6787,
+  "tx_hash": "f7292fd936c9a27bae23f0e7813fd54af973188cc9264509c40a9d078abede71",
+  "tx_size_bytes": 529,
+  "fee_lovelace": "178657",
+  "decoded_metadata": {
+    "202701": {
+      "app": "VerdantWatch",
+      "t": "pfas-snapshot",
+      "v": 1,
+      "net": "preprod",
+      "schema": "vw-pfas-merkle-v1",
+      "snap": "2027-01-01",
+      "alg": "sha256-merkle-v1",
+      "root": "61d5faadff98ccd121e91adf0064ce4d162bffdfcc6680e5e0dd0b7651bbebd7",
+      "n": 6787,
+      "src": [
+        "SDWIS5:3fc0b16c8e06b46a",
+        "SDWIS4:14a2f83751fa771f",
+        "SDWIS3:a7ef7913fa70d12b"
+      ]
+    }
+  },
+  "metadata_root_matches_manifest": true,
+  "submitted": false
+}

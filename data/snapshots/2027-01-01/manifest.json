@@ -1,0 +1,81 @@
+{
+  "schema": "vw-pfas-merkle-v1",
+  "snapshot": "2027-01-01",
+  "generated_at": "2027-01-01T07:39:33Z",
+  "area": "Pleasanton / Zone 7 Water Agency, Alameda County, California",
+  "systems": {
+    "CA0110010": "ZONE 7 WATER AGENCY",
+    "CA0110008": "CITY OF PLEASANTON",
+    "CA0110018": "SFPUC-PLEASANTON WELLS"
+  },
+  "record_count": 6787,
+  "merkle_root": "61d5faadff98ccd121e91adf0064ce4d162bffdfcc6680e5e0dd0b7651bbebd7",
+  "leaf_hash": "SHA-256(0x00 || canonical JSON of record, sorted keys, no whitespace, UTF-8)",
+  "node_hash": "SHA-256(0x01 || left || right); odd node promoted unchanged",
+  "leaf_order": "records sorted by record_id, then leaf hash",
+  "sources": [
+    {
+      "key": "SDWIS5",
+      "dataset": "CA DDW SDWIS/EDT drinking water lab results",
+      "index_page": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/EDTlibrary.html",
+      "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/edtlibrary/SDWIS5.zip",
+      "coverage": "2026-01-01 to present",
+      "zip_sha256": "3fc0b16c8e06b46a314d5b4a429b23208c61629fbf9afcf81e61703ef9d12a1c",
+      "zip_bytes": 117565771,
+      "pfas_rows_selected": 1078
+    },
+    {
+      "key": "SDWIS4",
+      "dataset": "CA DDW SDWIS/EDT drinking water lab results",
+      "index_page": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/EDTlibrary.html",
+      "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/edtlibrary/SDWIS4.zip",
+      "coverage": "2023-01-01 to 2025-12-31",
+      "zip_sha256": "14a2f83751fa771fd4577a7d1a3964a52c7d392618a4ca66151f910225db2378",
+      "zip_bytes": 352730814,
+      "pfas_rows_selected": 2947
+    },
+    {
+      "key": "SDWIS3",
+      "dataset": "CA DDW SDWIS/EDT drinking water lab results",
+      "index_page": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/EDTlibrary.html",
+      "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/edtlibrary/SDWIS3.zip",
+      "coverage": "2019-01-01 to 2022-12-31",
+      "zip_sha256": "a7ef7913fa70d12bfd0559dccd6f144d64df63b8e0e601abaf9c381b6e6b748a",
+      "zip_bytes": 385868229,
+      "pfas_rows_selected": 2762
+    }
+  ],
+  "files": {
+    "pfas_normalized.csv": {
+      "sha256": "a9969f16c50893b782173f45cba5fb371852553b42365de5c7d7c51833db2d1c",
+      "bytes": 2966656,
+      "committed": false
+    },
+    "pfas_normalized.json": {
+      "sha256": "ddfae747970a41f11a1b6c1f8c19e2c3e8b3f774303c7efdce239f175b4935da",
+      "bytes": 5399544,
+      "committed": false
+    },
+    "leaves.json": {
+      "sha256": "bcf403b588935b02398484284fc1e69482b9c6d3310c1af7e3fec4bfb3945b5a",
+      "bytes": 1230271,
+      "committed": false
+    },
+    "pfas_normalized.json.gz": {
+      "sha256": "2fc3a1becc2f98f5c7d07fb9b4dbe95d03ea48c208aad31af2a13a9892630634",
+      "bytes": 88116,
+      "committed": true
+    },
+    "pfas_sample.csv": {
+      "sha256": "232bd6fe1607966f86e4fe7cc2c0787301836cddc5da00e9f4066dc482cbf3f5",
+      "rows": 150,
+      "committed": true
+    }
+  },
+  "anchor": {
+    "network": "cardano-preprod",
+    "status": "pending preprod funding",
+    "tx_hash": null,
+    "metadata_label": 202701
+  }
+}

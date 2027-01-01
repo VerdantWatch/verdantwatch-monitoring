@@ -8,15 +8,18 @@ This repository holds our early prototype work. It is a starting point, not a de
 
 ## Current Status
 
-- Early-stage prototype. No field sensors are deployed yet.
-- `code/mock_sensor.py` generates simulated readings (PFAS in ppt, air quality index, soil moisture, and a biodiversity index) every 5 seconds.
-- `dashboard/index.html` is a static HTML mockup of a future dashboard.
-- `data/sample_eco_data.csv` contains two rows of sample data.
-- Cardano anchoring and on-chain verification are planned. They are not implemented in this repository yet.
+Sprint 1 prototype of an open PFAS data aggregator (January 1, 2027). This is prototype work, not a production service.
+
+- **Ingest (working):** `aggregator/ingest.py` downloads the public California DDW SDWIS/EDT drinking-water lab results and normalizes the PFAS rows for Zone 7 Water Agency, the City of Pleasanton, and SFPUC-Pleasanton Wells (2019 to November 2026) into tidy CSV/JSON.
+- **Hashing (working):** each normalized record is hashed with SHA-256 over canonical JSON, and a Merkle root is written to a manifest. `aggregator/verify.py` recomputes the root and checks a record's inclusion proof.
+- **Cardano anchoring (preprod prototype, not yet on chain):** `anchor/` uses MeshJS and the Koios preprod API to build a preprod transaction carrying the Merkle root in metadata (label 202701). A dry run builds and signs the transaction, but nothing has been submitted because the preprod wallet is not funded yet. Nothing uses mainnet.
+- **Dashboard (prototype):** `dashboard/aggregator.html` shows Pleasanton / Zone 7 results against the EPA MCLs, with the current regulatory status, and a browser verify widget that recomputes a record's hash and proof. It is not hosted anywhere.
+- The earlier `code/mock_sensor.py` and `dashboard/index.html` mockup are unchanged. No field sensors are deployed.
+- Anchoring proves that a snapshot has not changed since it was recorded. It does not prove that a lab result was correct.
 
 ## Quick Start
 
-Requires Python 3. No extra packages are needed.
+Requires Python 3. No extra packages are needed for the mock sensor, ingest, or verification. The anchoring prototype needs Node.js.
 
 ```bash
 git clone https://github.com/VerdantWatch/verdantwatch-monitoring.git
@@ -31,11 +34,25 @@ To view the dashboard mockup, open `dashboard/index.html` in a web browser.
 ## Repository Contents
 
 ```text
-code/       mock_sensor.py: simulated sensor readings (Python 3, standard library only)
-dashboard/  index.html: static dashboard mockup
-data/       sample_eco_data.csv: sample simulated readings
+aggregator/  ingest.py, merkle.py, verify.py, common.py: PFAS ingest, hashing, Merkle root, verification
+anchor/      MeshJS + Koios preprod anchoring prototype (testnet only)
+code/        mock_sensor.py: simulated sensor readings (Python 3, standard library only)
+dashboard/   aggregator.html: PFAS aggregator dashboard prototype with browser verification
+             index.html: earlier static dashboard mockup
+data/        snapshots/2027-01-01/: manifest, gzipped normalized snapshot, small sample CSV
+             sample_eco_data.csv: sample simulated readings
+tests/       unit tests for ingest, hashing, and Merkle proofs
 CHANGELOG.md
-LICENSE     MIT License
+LICENSE      MIT License
+```
+
+Aggregator quick start:
+
+```bash
+python3 aggregator/ingest.py --history
+python3 aggregator/verify.py data/snapshots/2027-01-01
+python3 -m unittest discover -s tests -v
+python3 -m http.server 8000   # then open http://localhost:8000/dashboard/aggregator.html
 ```
 
 ## Planned Direction
