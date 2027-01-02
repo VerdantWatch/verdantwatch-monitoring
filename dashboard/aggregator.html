@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerdantWatch PFAS Data Aggregator: Pleasanton / Zone 7 (prototype)</title>
+  <link rel="stylesheet" href="aggregator.css">
+</head>
+<body>
+  <header>
+    <p class="brand">VerdantWatch LLC</p>
+    <h1>Pleasanton / Zone 7 PFAS results</h1>
+    <p class="sub">Open data aggregator prototype. Public California drinking-water lab results, normalized and fingerprinted with a Merkle root. Screening view only, not a compliance determination.</p>
+  </header>
+
+  <main>
+    <section id="status" class="card">
+      <h2>Snapshot</h2>
+      <dl id="snapshot-meta" class="meta"></dl>
+      <p id="snapshot-anchor" class="note anchor-note"></p>
+      <p id="load-note" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Regulatory status (read this first)</h2>
+      <ul class="rules">
+        <li><strong>EPA 2024 rule (in force):</strong> enforceable MCLs of 4.0 ppt for PFOA and 4.0 ppt for PFOS; 10 ppt each for PFHxS, PFNA and HFPO-DA (GenX); Hazard Index of 1 for mixtures of two or more of PFHxS, PFNA, HFPO-DA and PFBS. Compliance is judged on running annual averages at each sampling point, with a compliance date of April 26, 2029.</li>
+        <li><strong>EPA May 2026 proposals (not final as of January 1, 2027):</strong> one would let systems request until 2031 to meet the PFOA and PFOS limits; the other would rescind the PFHxS, PFNA, HFPO-DA and Hazard Index limits. Until EPA finalizes them, the 2024 limits stand.</li>
+        <li><strong>California</strong> has no PFAS MCLs. It uses notification levels (PFOA 4.0, PFOS 4.0, PFHxS 3.0 ppt) and response levels (PFOA 10, PFOS 40, PFHxS 10 ppt).</li>
+        <li><strong>Raw vs. treated:</strong> results below come from wells (WL), treatment plants (TP), intakes (IN) and a reservoir (RS). A well result is untreated groundwater, not necessarily what customers drink. Treated-plant results are the closer match to delivered water.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Latest result at each sampling point</h2>
+      <p class="note">Most recent sample date per point in the snapshot. Values in ng/L, which equals ppt. "&lt;" means not detected above the reporting limit.</p>
+      <div class="scroll"><table id="latest-table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>History for one sampling point</h2>
+      <div class="controls">
+        <label>Sampling point <select id="point-select"></select></label>
+        <label>Analyte <select id="analyte-select"></select></label>
+      </div>
+      <canvas id="chart" width="900" height="340" aria-label="PFAS history chart"></canvas>
+      <div class="scroll"><table id="history-table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Verify a record</h2>
+      <p class="note">Pick a record. Your browser recomputes its SHA-256 leaf hash and checks its Merkle inclusion proof against the snapshot root. This proves the record is part of this snapshot. It does not prove the lab result itself was correct.</p>
+      <div class="controls">
+        <label>Record <select id="record-select"></select></label>
+        <button id="verify-btn" type="button">Verify</button>
+        <button id="tamper-btn" type="button">Tamper test (change result, then verify)</button>
+      </div>
+      <pre id="verify-out" class="out">Not checked yet.</pre>
+      <p id="verify-anchor" class="note anchor-note"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: California State Water Board, Division of Drinking Water, SDWIS/EDT library (<a href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/EDTlibrary.html">EDT library</a>). VerdantWatch prototype, not a production service.</p>
+  </footer>
+
+  <script src="verify.js"></script>
+  <script src="aggregator.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+:root { --ink: #1d2b24; --muted: #5b6b62; --line: #d8e2db; --accent: #1f7a4d; --bg: #f6f8f6; --warn: #9a4b00; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+.brand { color: var(--accent); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0; }
+h1 { margin: 4px 0 6px; font-size: 28px; }
+.sub, .note { color: var(--muted); font-size: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 16px 0; }
+h2 { margin: 0 0 10px; font-size: 19px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; word-break: break-all; font-family: ui-monospace, Menlo, monospace; }
+.rules { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; white-space: nowrap; }
+th { background: #eef3ef; position: sticky; top: 0; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.over { color: #a3201a; font-weight: 600; }
+.nd { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+select, button { font: inherit; padding: 4px 8px; }
+button { cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; }
+button#tamper-btn { background: #fff; color: var(--warn); border-color: var(--warn); }
+canvas { width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); background: #fff; }
+.out { background: #0f1a14; color: #d7f5e3; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; white-space: pre-wrap; }
+footer { padding: 10px 20px 30px; color: var(--muted); font-size: 13px; }
+.anchor-note { overflow-wrap: anywhere; line-height: 1.5; }
