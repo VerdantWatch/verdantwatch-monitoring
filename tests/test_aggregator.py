@@ -218,6 +218,22 @@ class IngestTests(unittest.TestCase):
         self.assertFalse(verify_mod.verify_bundle(bundle, None))
 
 
+class AnchoredSnapshotTests(unittest.TestCase):
+    def test_ingest_does_not_overwrite_anchored_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            snap = Path(tmp) / "2027-01-01"
+            snap.mkdir()
+            path = snap / "manifest.json"
+            original = json.dumps({"anchor": {"tx_hash": "ab" * 32}})
+            path.write_text(original)
+            with self.assertRaises(SystemExit):
+                ingest.write_snapshot([], snap, [], 3)
+            with self.assertRaises(SystemExit):
+                ingest.main(["--offline", "--raw-dir", tmp, "--out-root", tmp, "--snapshot-date", "2027-01-01"])
+            self.assertEqual(path.read_text(), original)
+            self.assertEqual([p.name for p in snap.iterdir()], ["manifest.json"])
+
+
 class CommittedSnapshotTests(unittest.TestCase):
     """If the committed 2027-01-01 snapshot has been regenerated locally, check it."""
 

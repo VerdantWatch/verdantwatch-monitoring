@@ -32,3 +32,12 @@ The preprod wallet mnemonic is stored only at `/workspace/verdantwatch/secrets/p
 ## Dry run
 
 If the wallet has no preprod UTxOs, `anchor.mjs` builds against a synthetic placeholder input so the transaction and metadata encoding can be checked. The result is marked `dry_run: true` and cannot be submitted. `--submit` refuses to run while the wallet is unfunded.
+
+## First preprod anchor
+
+The 2027-01-01 snapshot was anchored on 2027-01-02T01:07:30Z (block 5601272), fee 0.178833 test ADA:
+[1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f](https://preprod.cexplorer.io/tx/1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f). Read it back with:
+
+    node src/read.mjs --tx 1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f --manifest ../data/snapshots/2027-01-01/manifest.json
+
+`dry_run_result_2027-01-01.json` is the earlier dry run, kept for reference.

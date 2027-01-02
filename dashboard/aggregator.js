@@ -58,10 +58,43 @@
       ["Merkle root", manifest.merkle_root],
       ["Root recomputed in browser", rootOk ? "matches manifest" : "DOES NOT MATCH"],
       ["Sources", manifest.sources.map((s) => s.key + " (" + s.coverage + ")").join("; ")],
-      ["Cardano anchor", manifest.anchor ? manifest.anchor.status : "pending preprod funding"],
+      ["Cardano anchor", manifest.anchor ? manifest.anchor.status : "not anchored"],
     ];
+    const anchor = manifest.anchor;
+    const hasTx = !!anchor && /^[0-9a-f]{64}$/.test(anchor.tx_hash || "");
+    if (hasTx) {
+      rows.push(["Anchor transaction", anchor.tx_hash]);
+      rows.push(["Metadata label", String(anchor.metadata_label)]);
+      rows.push(["Anchored at (UTC)", anchor.anchored_at || "unknown"]);
+    }
     dl.innerHTML = "";
     for (const [k, v] of rows) { dl.appendChild(el("dt", k)); dl.appendChild(el("dd", v)); }
+
+    for (const id of ["snapshot-anchor", "verify-anchor"]) {
+      const p = document.getElementById(id);
+      p.textContent = "";
+      p.appendChild(el("strong", "Cardano anchor: "));
+      p.appendChild(document.createTextNode((anchor ? anchor.status : "not anchored") + ". "));
+      if (hasTx && (anchor.network === "preprod" || anchor.network === "cardano-preprod")) {
+        p.appendChild(el("code", anchor.tx_hash));
+        p.appendChild(document.createTextNode(" — "));
+        const links = [
+          ["View on Cexplorer (preprod)", "https://preprod.cexplorer.io/tx/" + anchor.tx_hash],
+          ["View on CardanoScan (preprod)", "https://preprod.cardanoscan.io/transaction/" + anchor.tx_hash],
+        ];
+        links.forEach(([label, href], i) => {
+          if (i) p.appendChild(document.createTextNode(" | "));
+          const a = el("a", label);
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          p.appendChild(a);
+        });
+        p.appendChild(el("span", " Verify on chain: open the transaction and compare the root under metadata label " +
+          anchor.metadata_label + " with the Merkle root above (" + manifest.merkle_root +
+          "). A matching root shows the snapshot has not changed since it was anchored. Preprod is a test network."));
+      }
+    }
   }
 
   function latestPerPoint() {
@@ -247,7 +280,7 @@
       "proof steps:      " + proof.length,
       "manifest root:    " + manifest.merkle_root,
       "result:           " + (ok ? "VERIFIED: record is included in this snapshot" : "FAILED: record does not match the snapshot"),
-      "Cardano anchor:   pending preprod funding",
+      "Cardano anchor:   " + (manifest.anchor ? manifest.anchor.status + (manifest.anchor.tx_hash ? " (" + manifest.anchor.tx_hash + ")" : "") : "not anchored"),
     ];
     out.textContent = lines.join("\n");
     out.dataset.verified = ok ? "true" : "false";

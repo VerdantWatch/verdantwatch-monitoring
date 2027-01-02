@@ -73,9 +73,13 @@
     }
   },
   "anchor": {
-    "network": "cardano-preprod",
-    "status": "pending preprod funding",
-    "tx_hash": null,
-    "metadata_label": 202701
+    "network": "preprod",
+    "status": "anchored on Cardano preprod",
+    "tx_hash": "1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f",
+    "metadata_label": 202701,
+    "anchored_at": "2027-01-02T01:07:30Z",
+    "block_height": 5601272,
+    "fee_lovelace": "178833",
+    "explorer_url": "https://preprod.cexplorer.io/tx/1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f"
   }
 }

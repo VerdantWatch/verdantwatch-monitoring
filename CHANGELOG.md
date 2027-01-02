@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (2027-01-01): first Cardano preprod anchor
+- Anchored the 2027-01-01 snapshot (6,787 records) on Cardano preprod under metadata label 202701: [transaction `1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f`](https://preprod.cexplorer.io/tx/1e9882d66cba2e7b71fbcffa6bc78731a9091f46d1a1e96947100447a0114b9f). Metadata read back from Koios matches the manifest root.
+- Recorded the anchor in the snapshot manifest and added the transaction, explorer links, and verification note to `dashboard/aggregator.html`.
+- Made `aggregator/ingest.py` refuse to overwrite an already anchored snapshot.
+
 ## Unreleased (2027-01-01): PFAS aggregator sprint 1 prototype
 - Added `aggregator/ingest.py`: downloads CA DDW SDWIS/EDT lab results (SDWIS5, plus SDWIS4 and SDWIS3 with `--history`) and normalizes PFAS rows for Zone 7, City of Pleasanton, and SFPUC-Pleasanton Wells.
 - Added SHA-256 record hashing, Merkle root manifest, inclusion proofs (`aggregator/merkle.py`), and `aggregator/verify.py`.

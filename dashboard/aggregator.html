@@ -17,6 +17,7 @@
     <section id="status" class="card">
       <h2>Snapshot</h2>
       <dl id="snapshot-meta" class="meta"></dl>
+      <p id="snapshot-anchor" class="note anchor-note"></p>
       <p id="load-note" class="note"></p>
     </section>
 
@@ -55,7 +56,7 @@
         <button id="tamper-btn" type="button">Tamper test (change result, then verify)</button>
       </div>
       <pre id="verify-out" class="out">Not checked yet.</pre>
-      <p class="note">Cardano anchor: <strong id="anchor-status">pending preprod funding</strong>. Once the preprod wallet is funded and the anchor transaction is submitted, this panel will also compare the root against the metadata read back from Cardano preprod.</p>
+      <p id="verify-anchor" class="note anchor-note"></p>
     </section>
   </main>
 

@@ -213,7 +213,20 @@ def collect(zip_path: Path, source_key: str, systems: set[str]) -> list[dict]:
     return out
 
 
+def ensure_not_anchored(out_dir: Path) -> None:
+    path = out_dir / "manifest.json"
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        tx_hash = (existing.get("anchor") or {}).get("tx_hash")
+        if tx_hash:
+            raise SystemExit(
+                f"Refusing to overwrite anchored snapshot {out_dir} (transaction {tx_hash}). "
+                "Choose another --snapshot-date to create a new snapshot."
+            )
+
+
 def write_snapshot(records: list[dict], out_dir: Path, sources_meta: list[dict], sample_size: int) -> dict:
+    ensure_not_anchored(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     records = sort_records(records)
     leaves = [leaf_hash(r) for r in records]
@@ -272,8 +285,8 @@ def write_snapshot(records: list[dict], out_dir: Path, sources_meta: list[dict],
             "pfas_sample.csv": {"sha256": file_sha256(out_dir / "pfas_sample.csv"), "rows": len(sample), "committed": True},
         },
         "anchor": {
-            "network": "cardano-preprod",
-            "status": "pending preprod funding",
+            "network": "preprod",
+            "status": "not anchored",
             "tx_hash": None,
             "metadata_label": 202701,
         },
@@ -295,6 +308,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sample-size", type=int, default=150)
     args = ap.parse_args(argv)
 
+    ensure_not_anchored(Path(args.out_root) / args.snapshot_date)
     systems = {s.strip() for s in args.systems.split(",") if s.strip()}
     keys = ["SDWIS5"] + (["SDWIS4", "SDWIS3"] if args.history else [])
     raw_dir = Path(args.raw_dir)

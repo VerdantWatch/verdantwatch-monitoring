@@ -26,3 +26,4 @@ button#tamper-btn { background: #fff; color: var(--warn); border-color: var(--wa
 canvas { width: 100%; max-width: 900px; height: auto; border: 1px solid var(--line); background: #fff; }
 .out { background: #0f1a14; color: #d7f5e3; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; white-space: pre-wrap; }
 footer { padding: 10px 20px 30px; color: var(--muted); font-size: 13px; }
+.anchor-note { overflow-wrap: anywhere; line-height: 1.5; }

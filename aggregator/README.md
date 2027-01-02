@@ -28,7 +28,7 @@ Python 3.9+ standard library only.
     python3 aggregator/verify.py --bundle proof.json
     python3 -m unittest discover -s tests -v
 
-Raw zips are cached in `data/raw/` (git-ignored). `--offline` uses the cache only. `--snapshot-date YYYY-MM-DD` sets the folder name.
+Raw zips are cached in `data/raw/` (git-ignored). `--offline` uses the cache only. `--snapshot-date YYYY-MM-DD` sets the folder name. Ingest refuses to overwrite a snapshot that already has an anchor transaction.
 
 ## Normalized fields
 
